@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Progress Companion: Underarm Roll-On</title>
+<style>
+:root{--bg:#FBF7FA;--surface:#FFFFFF;--ink:#2A1B25;--muted:#6B5963;--line:#E6D6DE;--plum:#8E2F5B;--plum-ink:#FFFFFF;--blush:#F6ECF1;--good:#2F6F5D;--good-bg:#E6F2EE;--warn:#8A5200;--warn-bg:#FFF1DC;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1218;--surface:#271A22;--ink:#F5E9EF;--muted:#B9A5AF;--line:#42303A;--plum:#E58BB6;--plum-ink:#2A1B25;--blush:#33222C;--good:#7CD1B8;--good-bg:#1F3A32;--warn:#F2B866;--warn-bg:#3B2C14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1218;--surface:#271A22;--ink:#F5E9EF;--muted:#B9A5AF;--line:#42303A;--plum:#E58BB6;--plum-ink:#2A1B25;--blush:#33222C;--good:#7CD1B8;--good-bg:#1F3A32;--warn:#F2B866;--warn-bg:#3B2C14;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 18px 48px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+h1{font-size:30px;font-weight:700;margin-bottom:8px}
+h2{font-size:21px;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.tag{display:inline-block;background:var(--blush);color:var(--plum);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--plum);background:var(--plum);color:var(--plum-ink);padding:11px 18px;font-weight:600;min-height:44px}
+button.ghost{background:transparent;color:var(--plum)}
+button.link{border:0;background:none;color:var(--muted);text-decoration:underline;font-weight:400;padding:8px 0;min-height:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--plum);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 4px}
+.scale label{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 0;cursor:pointer;font-weight:600;background:var(--surface)}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label:has(input:checked){background:var(--plum);color:var(--plum-ink);border-color:var(--plum)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:12px}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:70px}
+.msg{border-radius:12px;padding:14px 16px;margin:14px 0}
+.msg.good{background:var(--good-bg);color:var(--ink);border-left:5px solid var(--good)}
+.msg.wait{background:var(--blush);border-left:5px solid var(--plum)}
+.msg.warn{background:var(--warn-bg);border-left:5px solid var(--warn)}
+.msg strong{display:block;margin-bottom:2px}
+.track{position:relative;margin:6px 0 0;padding-left:26px}
+.track:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.step{position:relative;padding:0 0 16px}
+.step:before{content:"";position:absolute;left:-24px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--line)}
+.step.done:before{background:var(--good);border-color:var(--good)}
+.step.next:before{background:var(--plum);border-color:var(--plum)}
+.step b{font-weight:600}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pic{aspect-ratio:1;border-radius:10px;background:var(--blush);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--muted);overflow:hidden;padding:6px}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.big{font-family:Georgia,serif;font-size:44px;line-height:1;color:var(--plum)}
+.stats{display:flex;gap:22px;align-items:flex-end;margin-bottom:6px}
+svg text{fill:var(--muted);font:11px system-ui,sans-serif}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.hide{display:none}
+@media (max-width:420px){h1{font-size:26px}}
+@media (prefers-reduced-motion:no-preference){.msg{animation:in .25s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const KEY="bw-progress-v1", DAY=86400000, DUE=14;
+const MILESTONES=[
+ {w:2,t:"Routine check",d:"Use it as directed and note how your skin feels. Tell us about any irritation."},
+ {w:4,t:"First comparison",d:"Compare today’s photo with day 1. In this sample timeline, little or no change yet is still normal."},
+ {w:8,t:"Second comparison",d:"This is the point where a clear change is usually worth expecting in this sample timeline."},
+ {w:12,t:"Review",d:"Decide with the evidence: carry on, adjust, or talk to an advisor."}
+];
+let S=load(), view="home", helpOpen=false, confirmReset=false, draft={rating:null,irr:false,note:"",photo:null};
+
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const fmt=t=>new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+const daysSince=t=>Math.floor((Date.now()-t)/DAY);
+
+function demo(){
+  const now=Date.now(),s=now-70*DAY,r=[[14,4],[28,4],[42,3],[56,3],[70,2]];
+  S={start:s,baseline:4,basePhoto:null,checkins:r.map(([d,v])=>({t:s+d*DAY,rating:v,irr:false,note:d===28?"Not much change yet, but I’m staying consistent.":"",photo:null})),demo:true};
+  save();view="home";render();
+}
+function shrink(file){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,260/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.6))};im.onerror=()=>res(null);im.src=fr.result};fr.onerror=()=>res(null);fr.readAsDataURL(file)})}
+
+function guidance(){
+  const l=S.checkins[S.checkins.length-1],wk=Math.floor(daysSince(S.start)/7);
+  if(!l)return{c:"wait",h:"Your first check-in",b:"Check in on "+fmt(S.start+DUE*DAY)+" to start seeing your own progress."};
+  const next=fmt(l.t+DUE*DAY);
+  if(l.irr)return{c:"warn",h:"You reported irritation",b:"Consider pausing the product and speaking to an advisor or a doctor before you carry on.",help:1};
+  const d=l.rating-S.baseline;
+  if(d<0)return{c:"good",h:"You’re moving in the right direction",b:"Your latest rating is lower than on day 1. Keep your routine going and check in again on "+next+"."};
+  if(wk<8)return{c:"wait",h:"No change yet is still within range",b:"You’re at week "+wk+". In this sample timeline, a clear change isn’t expected before week 8. Stay consistent and check in again on "+next+"."};
+  return{c:"warn",h:"This is the moment to talk to someone",b:"After "+wk+" weeks you haven’t seen a change. Rather than guessing whether it’s working, check with an advisor.",help:1};
+}
+
+function chart(){
+  const pts=[{d:0,v:S.baseline}].concat(S.checkins.map(c=>({d:Math.round((c.t-S.start)/DAY),v:c.rating})));
+  const W=320,H=150,x=d=>34+d/84*(W-48),y=v=>12+(v-1)/4*(H-44);
+  let g="";for(let v=1;v<=5;v++)g+=`<line x1="30" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="8" y="${y(v)+4}">${v}</text>`;
+  [0,28,56,84].forEach(d=>g+=`<text x="${x(d)-10}" y="${H-6}">${d?"Wk "+d/7:"Day 1"}</text>`);
+  const line=pts.map((p,i)=>(i?"L":"M")+x(p.d)+" "+y(p.v)).join(" ");
+  const dots=pts.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.v)}" r="5" fill="var(--plum)"/>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="How noticeable your pigmentation looked at each check-in, lower is better">${g}<path d="${line}" fill="none" stroke="var(--plum)" stroke-width="2.5"/>${dots}</svg>`;
+}
+
+function homeView(){
+  if(!S)return `
+  <span class="tag">Prototype</span>
+  <h1 style="margin-top:12px">Know if your Underarm Roll-On is working</h1>
+  <p>Results build slowly, so it’s hard to tell. This companion shows you what to expect, tracks your own change, and points you to a person when you need one.</p>
+  <div class="card"><h2>Start your journey</h2>
+   <p class="muted">Takes about a minute. Your answers and photos stay on this device.</p>
+   <h3>How noticeable is your pigmentation today?</h3>
+   ${scale("rating")}
+   <h3>Day 1 photo (optional)</h3>
+   <p class="muted">A clear, well-lit photo in the same spot each time works best.</p>
+   <div class="row" style="margin-bottom:14px"><input type="file" id="ph" accept="image/*" aria-label="Day 1 photo"><span id="phn" class="muted"></span></div>
+   <button data-act="start">Start tracking</button>
+  </div>
+  <div class="card"><h3>Just looking?</h3><p class="muted">See what the app looks like after 10 weeks of use, with sample data.</p><button class="ghost" data-act="demo">View a sample journey</button></div>`+foot();
+  const days=daysSince(S.start),wk=Math.floor(days/7),g=guidance();
+  const due=daysSince(S.checkins.length?S.checkins[S.checkins.length-1].t:S.start)>=DUE;
+  const nextI=MILESTONES.findIndex(m=>days<m.w*7);
+  return `
+  <div class="row" style="justify-content:space-between"><span class="tag">${S.demo?"Sample data":"Prototype"}</span><button class="link" data-act="reset">Start over</button></div>
+  <h1 style="margin-top:8px">Underarm Roll-On</h1>
+  <div class="stats"><div><div class="big">${wk}</div><div class="muted">weeks in</div></div><div><div class="big">${S.checkins.length}</div><div class="muted">check-ins</div></div></div>
+  <div class="msg ${g.c}"><strong>${g.h}</strong>${g.b}${g.help?`<div style="margin-top:10px"><button data-act="help">Talk to an advisor</button></div>`:""}</div>
+  ${helpOpen?`<div class="card"><h3>Advisor chat</h3><p class="muted">In the full product, this opens a chat with a Be Bodywise advisor on WhatsApp, with your progress already shared so you don’t have to explain it again. This prototype doesn’t connect to a real advisor.</p><button class="ghost" data-act="help">Close</button></div>`:""}
+  ${due?`<button data-act="checkin" style="width:100%">Check in now</button>`:`<button class="ghost" data-act="checkin" style="width:100%">Add a check-in</button>`}
+  <div class="card"><h2>Your progress</h2>${chart()}<p class="muted" style="margin:6px 0 0">How noticeable it looked to you, from 1 (barely visible) to 5 (very visible). Lower is better.</p></div>
+  <div class="card"><h2>Day 1 and latest</h2><div class="pics">${pic(S.basePhoto,"Day 1")}${pic(lastPhoto(),"Latest")}</div></div>
+  <div class="card"><h2>What to expect</h2><p class="muted">Sample milestones for demonstration. In a real launch, Be Bodywise’s product team would set these.</p>
+   <div class="track">${MILESTONES.map((m,i)=>`<div class="step ${days>=m.w*7?"done":i===nextI?"next":""}"><b>Week ${m.w}: ${m.t}</b><div class="muted">${m.d}</div></div>`).join("")}</div></div>
+  ${S.checkins.length?`<div class="card"><h2>Your notes</h2>${S.checkins.slice().reverse().map(c=>`<p style="margin-bottom:8px"><b>${fmt(c.t)}</b> · rated ${c.rating}${c.irr?" · irritation reported":""}${c.note?"<br><span class=muted>"+esc(c.note)+"</span>":""}</p>`).join("")}</div>`:""}
+  ${confirmReset?`<div class="msg warn"><strong>Delete your progress?</strong>This clears everything saved on this device.<div class="row" style="margin-top:10px"><button data-act="reset-yes">Delete</button><button class="ghost" data-act="reset">Keep it</button></div></div>`:""}`+foot();
+}
+function lastPhoto(){for(let i=S.checkins.length-1;i>=0;i--)if(S.checkins[i].photo)return S.checkins[i].photo;return null}
+function pic(src,l){return `<div><div class="pic">${src?`<img src="${src}" alt="${l} photo">`:"No photo"}</div><div class="muted" style="text-align:center">${l}</div></div>`}
+function scale(n){return `<div class="scale">${[1,2,3,4,5].map(i=>`<label><input type="radio" name="${n}" value="${i}"${draft.rating===i?" checked":""}>${i}</label>`).join("")}</div><div class="ends"><span>Barely visible</span><span>Very visible</span></div>`}
+function checkinView(){return `
+  <button class="link" data-act="back">Back</button>
+  <h1>Check in</h1>
+  <div class="card">
+   <h3>Compared with your photo from day 1, how noticeable is it now?</h3>${scale("rating")}
+   <h3>Add a new photo (optional)</h3>
+   <div class="row" style="margin-bottom:14px"><input type="file" id="ph" accept="image/*" aria-label="New photo"></div>
+   <label class="row" style="margin-bottom:14px"><input type="checkbox" id="irr"${draft.irr?" checked":""}> I’ve had irritation or discomfort</label>
+   <h3>Anything you want to remember?</h3><textarea id="note" aria-label="Note">${esc(draft.note)}</textarea>
+   <p id="err" class="msg warn hide" style="margin-top:12px">Choose a rating from 1 to 5 first.</p>
+   <div class="row" style="margin-top:12px"><button data-act="save-ci">Save check-in</button><button class="ghost" data-act="back">Cancel</button></div>
+  </div>`}
+function foot(){return `<div class="foot">Prototype built by Sushmita Sharma, BSc IT, for the Mosaic Fellowship Builder Challenge. It’s an independent student concept and not an official Be Bodywise product. Milestones are samples, and nothing here is medical advice or a promise of results.</div>`}
+
+function render(){document.getElementById("app").innerHTML=view==="checkin"?checkinView():homeView();window.scrollTo(0,0)}
+
+document.addEventListener("change",async e=>{
+  if(e.target.name==="rating")draft.rating=+e.target.value;
+  if(e.target.id==="irr")draft.irr=e.target.checked;
+  if(e.target.id==="ph"&&e.target.files[0]){draft.photo=await shrink(e.target.files[0]);const n=document.getElementById("phn");if(n)n.textContent=draft.photo?"Photo added":"Couldn’t read that photo"}
+});
+document.addEventListener("input",e=>{if(e.target.id==="note")draft.note=e.target.value});
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-act]");if(!a)return;const k=a.dataset.act;
+  if(k==="start"){if(!draft.rating){draft.rating=3}S={start:Date.now(),baseline:draft.rating,basePhoto:draft.photo,checkins:[]};draft={rating:null,irr:false,note:"",photo:null};save();render()}
+  else if(k==="demo")demo();
+  else if(k==="help"){helpOpen=!helpOpen;render()}
+  else if(k==="checkin"){draft={rating:null,irr:false,note:"",photo:null};view="checkin";render()}
+  else if(k==="back"){view="home";render()}
+  else if(k==="save-ci"){if(!draft.rating){document.getElementById("err").classList.remove("hide");return}
+    S.checkins.push({t:Date.now(),rating:draft.rating,irr:draft.irr,note:draft.note.trim(),photo:draft.photo});save();view="home";draft={rating:null,irr:false,note:"",photo:null};render()}
+  else if(k==="reset"){confirmReset=!confirmReset;render()}
+  else if(k==="reset-yes"){S=null;confirmReset=false;helpOpen=false;try{localStorage.removeItem(KEY)}catch(x){}render()}
+});
+render();
+</script>
+</body>
+</html>
